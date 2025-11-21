@@ -37,7 +37,7 @@ public class ScheduledWorker {
     private RbInfoRepository rbInfoRepository;
 
     @Autowired
-    private JdaService jdaService;
+    private TelegramService telegramService;
 
     private final OkHttpClient client;
 
@@ -91,7 +91,7 @@ public class ScheduledWorker {
                 }
                 String disMsg = "\uD83D\uDD34 РБ (" + entry.getLevel() + ") "
                         + correctNames.getOrDefault(entry.getName(), entry.getName()) + " умер!";
-                jdaService.sendMessage(disMsg);
+                telegramService.sendMessage(disMsg);
             }
 
             if (!previousStatus.isAlive() && entry.isAlive()) {
@@ -102,7 +102,7 @@ public class ScheduledWorker {
                 }
                 String disMsg = "\uD83D\uDFE2 РБ (" + entry.getLevel() + ") "
                         + correctNames.getOrDefault(entry.getName(), entry.getName()) + " воскрес!";
-                jdaService.sendMessage(disMsg);
+                telegramService.sendMessage(disMsg);
             }
         }
     }
